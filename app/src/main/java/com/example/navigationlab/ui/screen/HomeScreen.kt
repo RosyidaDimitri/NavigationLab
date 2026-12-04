@@ -1,4 +1,3 @@
-
 package com.example.navigationlab.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
@@ -24,11 +23,15 @@ import com.example.navigationlab.ui.home.HomeUiState
 @Composable
 fun HomeScreen(
     uiState: HomeUiState,
+    searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
-    onSearch: () -> Unit,
     onOpenDetail: (Int) -> Unit,
     onOpenProfile: () -> Unit,
-    onOpenAbout: () -> Unit
+    onOpenAbout: () -> Unit,
+    onOpenFavorites: () -> Unit,
+    onOpenLocation: () -> Unit,
+    onRetry: () -> Unit,
+    onRefresh: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -36,46 +39,49 @@ fun HomeScreen(
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-
         Text(
             text = "Daftar Mahasiswa",
             style = MaterialTheme.typography.headlineMedium
         )
 
         OutlinedTextField(
-            value = uiState.searchQuery,
+            value = searchQuery,
             onValueChange = onSearchQueryChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Cari mahasiswa") },
-            placeholder = {
-                Text("Masukkan nama atau email")
-            },
+            label = { Text("Cari profil") },
+            placeholder = { Text("Masukkan nama atau email") },
             singleLine = true
         )
-
-        Button(
-            onClick = onSearch,
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !uiState.isLoading
-        ) {
-            Text("Cari")
-        }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            OutlinedButton(
-                onClick = onOpenProfile
-            ) {
+            OutlinedButton(onClick = onOpenProfile) {
                 Text("Profile")
             }
 
-            OutlinedButton(
-                onClick = onOpenAbout
-            ) {
+            OutlinedButton(onClick = onOpenAbout) {
                 Text("About")
             }
+
+            Button(onClick = onOpenFavorites) {
+                Text("Favorites")
+            }
+        }
+
+        Button(
+            onClick = onOpenLocation,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Location")
+        }
+
+        Button(
+            onClick = onRefresh,
+            enabled = !uiState.isLoading
+        ) {
+            Text("Refresh")
         }
 
         Text(
@@ -91,6 +97,9 @@ fun HomeScreen(
 
             uiState.error != null -> {
                 Text("Terjadi kesalahan: ${uiState.error}")
+                Button(onClick = onRetry) {
+                    Text("Coba Lagi")
+                }
             }
 
             uiState.students.isEmpty() -> {
@@ -111,9 +120,7 @@ fun HomeScreen(
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(
-                                "ID: ${student.id} - ${student.name}"
-                            )
+                            Text("ID: ${student.id} - ${student.name}")
                         }
                     }
                 }

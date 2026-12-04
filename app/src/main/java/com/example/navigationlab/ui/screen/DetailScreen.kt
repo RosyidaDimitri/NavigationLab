@@ -17,7 +17,9 @@ import com.example.navigationlab.ui.detail.DetailUiState
 @Composable
 fun DetailScreen(
     uiState: DetailUiState,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onRetry: () -> Unit,
+    onToggleFavorite: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -36,8 +38,11 @@ fun DetailScreen(
                 Text("Memuat detail mahasiswa...")
             }
 
-            uiState.error != null -> {
-                Text("Terjadi kesalahan: ${uiState.error}")
+            uiState.errorMessage != null -> {
+                Text("Terjadi kesalahan: ${uiState.errorMessage}")
+                Button(onClick = onRetry) {
+                    Text("Coba Lagi")
+                }
             }
 
             uiState.student != null -> {
@@ -47,6 +52,16 @@ fun DetailScreen(
                 Text("Nama: ${student.name}")
                 Text("Email: ${student.email}")
                 Text("Universitas: ${student.university}")
+
+                Button(onClick = onToggleFavorite) {
+                    Text(
+                        if (uiState.isFavorite) {
+                            "Hapus dari Favorit"
+                        } else {
+                            "Tambah ke Favorit"
+                        }
+                    )
+                }
             }
 
             else -> {
