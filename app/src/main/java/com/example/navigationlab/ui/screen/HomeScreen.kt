@@ -28,6 +28,8 @@ fun HomeScreen(
     onOpenDetail: (Int) -> Unit,
     onOpenProfile: () -> Unit,
     onOpenAbout: () -> Unit,
+    onOpenFavorites: () -> Unit,
+    onOpenLocation: () -> Unit,
     onRetry: () -> Unit,
     onRefresh: () -> Unit
 ) {
@@ -37,7 +39,6 @@ fun HomeScreen(
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-
         Text(
             text = "Daftar Mahasiswa",
             style = MaterialTheme.typography.headlineMedium
@@ -64,12 +65,23 @@ fun HomeScreen(
                 Text("About")
             }
 
-            Button(
-                onClick = onRefresh,
-                enabled = !uiState.isLoading
-            ) {
-                Text("Refresh")
+            Button(onClick = onOpenFavorites) {
+                Text("Favorites")
             }
+        }
+
+        Button(
+            onClick = onOpenLocation,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Location")
+        }
+
+        Button(
+            onClick = onRefresh,
+            enabled = !uiState.isLoading
+        ) {
+            Text("Refresh")
         }
 
         Text(
@@ -103,7 +115,9 @@ fun HomeScreen(
                 ) {
                     items(uiState.students) { student ->
                         Button(
-                            onClick = { onOpenDetail(student.id) },
+                            onClick = {
+                                onOpenDetail(student.id)
+                            },
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("ID: ${student.id} - ${student.name}")

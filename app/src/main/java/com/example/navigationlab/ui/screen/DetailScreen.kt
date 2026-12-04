@@ -1,3 +1,4 @@
+
 package com.example.navigationlab.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +18,8 @@ import com.example.navigationlab.ui.detail.DetailUiState
 fun DetailScreen(
     uiState: DetailUiState,
     onBack: () -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onToggleFavorite: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -50,6 +52,16 @@ fun DetailScreen(
                 Text("Nama: ${student.name}")
                 Text("Email: ${student.email}")
                 Text("Universitas: ${student.university}")
+
+                Button(onClick = onToggleFavorite) {
+                    Text(
+                        if (uiState.isFavorite) {
+                            "Hapus dari Favorit"
+                        } else {
+                            "Tambah ke Favorit"
+                        }
+                    )
+                }
             }
 
             else -> {

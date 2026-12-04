@@ -5,6 +5,8 @@ object Routes {
     const val DETAIL = "detail/{studentId}"
     const val PROFILE = "profile"
     const val ABOUT = "about"
+    const val FAVORITES = "favorites"
+    const val LOCATION = "location"
 
     fun detail(studentId: Int): String {
         return "detail/$studentId"
